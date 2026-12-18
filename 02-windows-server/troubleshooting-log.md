@@ -4,12 +4,12 @@
 
 | Ticket | User complaint | Root cause |
 |---|---|---|
-| [HD-2001](#hd-2001--i-cant-log-in) | "I can't log in" | Account locked out after 5 bad passwords |
-| [HD-2002](#hd-2002--the-new-pc-isnt-getting-company-settings) | "The new PC isn't getting company settings" | Computer account in the default Computers container |
-| [HD-2003](#hd-2003--my-p-drive-is-missing) | "My P: drive is missing" | Drive-map targeting stored a group name with no SID |
-| [HD-2004](#hd-2004--my-h-drive-is-missing) | "My H: drive is missing" | Profile tab not set, and `Home$` share pointed one folder too high |
-| [HD-2005](#hd-2005--a-production-user-can-open-the-office-share) | "A Production user can open the Office share" | Wrong groups nested in `DL_Share_Office_RW` |
-| [HD-2006](#hd-2006--other-people-can-read-my-home-folder) | "Other people can read my home folder" | Inherited read permission on the Home root |
+| [HD-2001](#hd-2001-i-cant-log-in) | "I can't log in" | Account locked out after 5 bad passwords |
+| [HD-2002](#hd-2002-the-new-pc-isnt-getting-company-settings) | "The new PC isn't getting company settings" | Computer account in the default Computers container |
+| [HD-2003](#hd-2003-my-p-drive-is-missing) | "My P: drive is missing" | Drive-map targeting stored a group name with no SID |
+| [HD-2004](#hd-2004-my-h-drive-is-missing) | "My H: drive is missing" | Profile tab not set, and `Home$` share pointed one folder too high |
+| [HD-2005](#hd-2005-a-production-user-can-open-the-office-share) | "A Production user can open the Office share" | Wrong groups nested in `DL_Share_Office_RW` |
+| [HD-2006](#hd-2006-other-people-can-read-my-home-folder) | "Other people can read my home folder" | Inherited read permission on the Home root |
 
 ---
 
