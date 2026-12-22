@@ -1,61 +1,47 @@
-# IT Infrastructure Home Lab
+# IT Support & Help Desk Homelab
 
-A hands-on lab simulating the IT infrastructure of **Maple Foods**, a fictional food production plant. Each part builds on the last and is documented with diagrams, screenshots, test results and troubleshooting notes.
+I built a Windows domain, a Microsoft 365 test environment and a simulated network for **Maple Foods**, a fictional manufacturing company. I used employee accounts to reproduce access problems, diagnose them and verify fixes from the user's side.
 
-| Part | Focus | Status |
-| --- | --- | --- |
-| [01 Network](01-network) | VLANs, DHCP, DNS, guest Wi-Fi, ACL, SSH | Complete |
-| [02 Windows Server](02-windows-server) | Active Directory, DNS, DHCP, Group Policy, help desk tasks | Complete |
-| 03 Microsoft 365 | Onboarding and offboarding, MFA, Intune | Planned |
-| 04 Monitoring and ticketing | Alerts, incident response, ITIL-style tickets | Planned |
-| 05 Hardware and cabling | Cabling standard, PC imaging, asset register | Planned |
+## Lab previews
 
----
+Select a lab title for its overview or a screenshot to see the full-size evidence.
 
-## Part 1: Network
+| [01 · Windows & Active Directory](01-windows-active-directory/README.md) | [02 · Microsoft 365](02-microsoft-365-support/README.md) | [03 · Network troubleshooting](03-network-troubleshooting/README.md) |
+|---|---|---|
+| [![Mapped drives in Windows 11](01-windows-active-directory/screenshots/02-client-mapped-drives.png)](01-windows-active-directory/screenshots/02-client-mapped-drives.png) | [![Approval message from the shared mailbox](02-microsoft-365-support/screenshots/06-mail-after.png)](02-microsoft-365-support/screenshots/06-mail-after.png) | [![Guest laptop cannot reach the internal host](03-network-troubleshooting/screenshots/guest-blocked.png)](03-network-troubleshooting/screenshots/guest-blocked.png) |
+| The employee sees both the Production drive and a private home drive. | Casey receives a message from the shared Office address after delegation. | The guest laptop can [browse the web](03-network-troubleshooting/screenshots/guest-web.png) while the office host stays unreachable. |
 
-**Tools:** Cisco Packet Tracer, draw.io | **Tests:** 11/11 passed | **[Open Part 1 →](01-network)**
+## Selected support cases
 
-![Maple Foods network](01-network/diagrams/network-diagram.png)
+| Employee report | How I investigated and verified the outcome |
+|---|---|
+| [“I can't log in.”](01-windows-active-directory/troubleshooting-log.md#hd-2001-i-cant-log-in) | Traced an Active Directory lockout to the workstation using event 4740, unlocked the account and verified sign-in. |
+| [“My P: drive is missing.”](01-windows-active-directory/troubleshooting-log.md#hd-2003-my-p-drive-is-missing) | Checked group membership, policy application and direct share access. A successful manual mapping narrowed the fault to Group Policy targeting. |
+| [“My email works, but I can't open the Office inbox.”](02-microsoft-365-support/troubleshooting-log.md#hd-3002) | Reproduced an Exchange access denial, tested delegation and verified the sender on a message received from the shared address. |
+| [“I can't sign in to Microsoft 365.”](02-microsoft-365-support/troubleshooting-log.md#hd-3001) | Matched Entra error 50126 to a successful sign-in 24 seconds later and documented what the logs showed about authentication. |
 
-A segmented site network with separate VLANs for office, production, guest and management traffic.
+## Labs by support area
 
-- **VLANs and routing:** 4 VLANs (10/20/30/99), 802.1Q trunks and router-on-a-stick inter-VLAN routing
-- **DHCP and DNS:** a DHCP pool per VLAN and an internal DNS server for `maple.local`
-- **Guest Wi-Fi:** WPA2 guest network isolated from internal networks with an extended ACL
-- **Device hardening:** SSH v2, hashed secrets and encrypted passwords
+### 1. Windows 11 and Active Directory support
 
----
+[Windows overview](01-windows-active-directory/README.md) · [Help desk runbook](01-windows-active-directory/helpdesk-runbook.md) · [Six troubleshooting cases](01-windows-active-directory/troubleshooting-log.md) · [10 tests passed](01-windows-active-directory/test-results.md)
 
-## Part 2: Windows Server and Active Directory
+I joined a Windows 11 workstation to a Windows Server 2025 domain and tested access across three departments. I used PowerShell and the graphical admin tools for onboarding, account recovery and offboarding. I also checked that employees could reach their department drives while other users' home folders stayed private.
 
-**Tools:** Hyper-V, Windows Server 2025, Windows 11, PowerShell | **Tests:** 10 documented, all passing | **[Open Part 2 →](02-windows-server)**
+[Onboarding script](01-windows-active-directory/scripts/helpdesk/New-MFUser.ps1) · [Mapped drives on the employee workstation](01-windows-active-directory/screenshots/02-client-mapped-drives.png) · [Hyper-V build guide](01-windows-active-directory/build-guide.md)
 
-![Domain-joined client with mapped drives](02-windows-server/screenshots/02-client-mapped-drives.png)
+### 2. Microsoft 365 and application support
 
-A `maple.local` domain with a domain-joined Windows 11 client, built through the GUI first and then scripted, the way a help desk would work.
+[Microsoft 365 overview](02-microsoft-365-support/README.md) · [Three support cases](02-microsoft-365-support/troubleshooting-log.md) · [Administration guide](02-microsoft-365-support/administration-guide.md) · [Eight checks with screenshots](02-microsoft-365-support/test-results.md)
 
-- **Directory:** AD DS, DNS and DHCP on one server, 8 OUs, 9 user accounts and role-based groups (AGDLP)
-- **File shares:** 4 shares with least-privilege permissions, hidden home folders and access-based enumeration
-- **Group Policy:** password and lockout policy, drive maps targeted by group, restricted shop-floor PCs
-- **Help desk scripts:** onboarding, account unlock and offboarding in both the GUI and PowerShell (4 verified scripts)
-- **Testing:** 12-check automated test run plus manual tests from a user's PC
-- **Troubleshooting:** 6 faults found and fixed, each with root cause, fix and prevention
+I provisioned a cloud account, verified Microsoft Authenticator registration, investigated sign-in failures and restored access to an Outlook shared inbox and a SharePoint schedule. During offboarding, I removed permissions and tested a fresh sign-in. Seven checks passed. The schedule opened successfully, but the screenshots leave one question open about edit access.
 
-| Read more | |
-| --- | --- |
-| [Part 2 overview](02-windows-server) | Diagram, design and skills |
-| [Build guide](02-windows-server/build-guide.md) | How the lab was built |
-| [Help desk runbook](02-windows-server/helpdesk-runbook.md) | Everyday tasks in GUI and PowerShell |
-| [Test results](02-windows-server/test-results.md) | 10 tests with evidence |
-| [Troubleshooting log](02-windows-server/troubleshooting-log.md) | 6 tickets with root cause and fix |
+### 3. Network connectivity and troubleshooting
+
+[Network overview](03-network-troubleshooting/README.md) · [11 tests passed](03-network-troubleshooting/test-results.md) · [Network diagram](03-network-troubleshooting/diagrams/network-diagram.png)
+
+I used Cisco Packet Tracer to test DHCP leases, DNS lookups, web access and routing across four VLANs. I verified that guests could reach the simulated internet while internal resources remained isolated.
 
 ---
 
-## Coming next
-
-- **Part 3, Microsoft 365:** user lifecycle, MFA and device management
-- **Part 4, Monitoring and ticketing:** alerts and a ticket workflow
-- **Part 5, Hardware and cabling:** cabling standard, PC imaging and an asset register
-
-*All passwords in this lab are example values used only in the simulation.*
+The accounts, employee requests and approvals are part of a lab simulation.

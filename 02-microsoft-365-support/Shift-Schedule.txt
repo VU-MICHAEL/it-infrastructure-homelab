@@ -1,0 +1,22 @@
+MAPLE FOODS  |  OFFICE SHIFT SCHEDULE
+Waterloo HQ  |  January 4-8, 2027  |  Eastern time
+Fictional schedule for the Microsoft 365 support lab
+
+Day         Opening shift     Day shift         Closing shift
+            07:00-15:00       08:30-16:30       10:00-18:00
+--------------------------------------------------------------
+Mon Jan 4   Casey Lee         Maya Chen         Jordan Patel
+Tue Jan 5   Maya Chen         Casey Lee         Jordan Patel
+Wed Jan 6   Jordan Patel      Maya Chen         Casey Lee
+Thu Jan 7   Casey Lee         Jordan Patel      Maya Chen
+Fri Jan 8   Maya Chen         Casey Lee         Jordan Patel
+
+SHIFT DUTIES
+Opening   Check overnight requests and prepare the reception desk.
+Day       Cover reception during breaks and update the visitor log.
+Closing   Review the Office inbox and hand off unresolved requests.
+
+SHIFT CHANGES
+Send requests to MF Lab Office with the date, current shift and
+proposed replacement. The scheduling team will confirm any changes
+and publish the revised schedule here.
