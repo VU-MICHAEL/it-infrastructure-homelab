@@ -1,6 +1,8 @@
 # IT Support & Help Desk Homelab
 
-I built a Windows domain, a Microsoft 365 test environment and a simulated network for **Maple Foods**, a fictional manufacturing company. I used employee accounts to reproduce access problems, diagnose them and verify fixes from the user's side.
+I built a help desk lab for **Maple Foods**, a fictional manufacturing company. I investigated Windows 11 account lockouts, missing drives and Microsoft 365 access issues, then tested the fixes from the employee’s account.
+
+**Start here** · [Active Directory lockout](01-windows-active-directory/troubleshooting-log.md#hd-2001-i-cant-log-in) · [Microsoft 365 screenshots](02-microsoft-365-support/test-results.md#screenshots-by-test) · [PowerShell onboarding script](01-windows-active-directory/scripts/helpdesk/New-MFUser.ps1)
 
 ## Lab previews
 
