@@ -4,7 +4,7 @@
 
 **Eight checks completed · Seven passed · One partially verified**
 
-Each evidence link opens the relevant screenshot. The tests use a standard employee account and a separate administrator account.
+Open a link in the table for a single screenshot or [expand a test below](#screenshots-by-test) to see the full sequence. I used separate employee and administrator accounts.
 
 | Test | Result | What I observed | Evidence |
 |---|---|---|---|
@@ -16,6 +16,128 @@ Each evidence link opens the relevant screenshot. The tests use a standard emplo
 | T6 · After mailbox delegation | Passed | The original request opened in the shared inbox. Casey received the approval message from MF Lab Office. | [Shared inbox](screenshots/06b-inbox.png) · [Sender verification](screenshots/06-mail-after.png) |
 | T7 · SharePoint permissions | Partial | The original link denied access. The schedule opened after sharing. The screenshots show Can view selected but leave effective edit rights unconfirmed. | [Denial](screenshots/07-file-before.png) · [Link settings](screenshots/08-file-after.png) · [Schedule](screenshots/08b-schedule.png) |
 | T8 · Offboarding | Passed | The lab group, mailbox grants and file sharing link were removed. Microsoft rejected a new sign-in. | [Offboarding evidence](#offboarding-evidence) |
+
+## Screenshots by test
+
+<details>
+<summary><strong>T1 · Onboarding</strong></summary>
+
+**Business Standard license assigned to Casey Lee**
+
+![Business Standard license assigned to Casey Lee](screenshots/01-account.png)
+
+**Standard account with no administrator privileges**
+
+![Standard account with no administrator privileges](screenshots/01b-role.png)
+
+**Casey’s first successful visit to My Account**
+
+![Casey’s first successful visit to My Account](screenshots/01c-profile.png)
+
+</details>
+
+<details>
+<summary><strong>T2 · Office group membership</strong></summary>
+
+**Direct membership in MF-Lab-Office**
+
+![Direct membership in MF-Lab-Office](screenshots/02-group.png)
+
+</details>
+
+<details>
+<summary><strong>T3 · Authenticator registration</strong></summary>
+
+**Microsoft Authenticator registered for push notifications**
+
+![Microsoft Authenticator registered for push notifications](screenshots/03-method.png)
+
+</details>
+
+<details>
+<summary><strong>T4 · Sign-in failure and recovery</strong></summary>
+
+**Failed, interrupted and successful interactive sign-ins**
+
+![Failed, interrupted and successful interactive sign-ins](screenshots/04-signins.png)
+
+**Entra error 50126 identifies invalid credentials**
+
+![Entra error 50126 identifies invalid credentials](screenshots/04b-reason.png)
+
+</details>
+
+<details>
+<summary><strong>T5 · Shared inbox before delegation</strong></summary>
+
+**Shift request sent from Casey’s mailbox**
+
+![Shift request sent from Casey’s mailbox](screenshots/05b-request.png)
+
+**Exchange denies access to the shared inbox**
+
+![Exchange denies access to the shared inbox](screenshots/05-mail-before.png)
+
+</details>
+
+<details>
+<summary><strong>T6 · Shared inbox after delegation</strong></summary>
+
+**Original shift request open in MF Lab Office**
+
+![Original shift request open in MF Lab Office](screenshots/06b-inbox.png)
+
+**Approval received from the shared address**
+
+![Approval received from the shared address](screenshots/06-mail-after.png)
+
+</details>
+
+<details>
+<summary><strong>T7 · SharePoint access before and after sharing</strong></summary>
+
+**SharePoint denies access to the schedule**
+
+![SharePoint denies access to the schedule](screenshots/07-file-before.png)
+
+**Casey selected with Can view in the sharing dialog**
+
+![Casey selected with Can view in the sharing dialog](screenshots/08-file-after.png)
+
+**Schedule opens after sharing**
+
+![Schedule opens after sharing](screenshots/08b-schedule.png)
+
+</details>
+
+<details>
+<summary><strong>T8 · Offboarding and blocked sign-in</strong></summary>
+
+**Administrator blocks Casey’s sign-in**
+
+![Administrator blocks Casey’s sign-in](screenshots/09-blocked.png)
+
+**Entra confirms removal from the Office group**
+
+![Entra confirms removal from the Office group](screenshots/09b-group.png)
+
+**Exchange shows zero Full Access and Send As delegates**
+
+![Exchange shows zero Full Access and Send As delegates](screenshots/09c-mail.png)
+
+**SharePoint lists one remaining link**
+
+![SharePoint lists one remaining link](screenshots/09d-file.png)
+
+**The remaining sharing link has been removed**
+
+![The remaining sharing link has been removed](screenshots/09d-file-after.png)
+
+**Microsoft denies Casey’s new sign-in attempt**
+
+![Microsoft denies Casey’s new sign-in attempt](screenshots/09e-signin.png)
+
+</details>
 
 ## Sign-in investigation
 
