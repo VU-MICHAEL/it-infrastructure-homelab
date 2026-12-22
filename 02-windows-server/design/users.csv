@@ -1,8 +1,0 @@
-FirstName,LastName,Department,Title,Manager
-Sarah,Chen,Office,Office Manager,
-Mike,Patel,Office,Payroll Clerk,schen
-Emily,Roy,Office,HR Coordinator,schen
-Tom,Gagnon,Production,Plant Supervisor,
-Priya,Singh,Production,QA Technician,tgagnon
-Luc,Tremblay,Production,Line Lead,tgagnon
-Alex,Morgan,IT,IT Support Technician,
